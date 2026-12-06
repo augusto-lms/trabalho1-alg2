@@ -49,7 +49,6 @@ int lerInteiro(int *numero)
     if (fim == texto || errno == ERANGE || valor < INT_MIN || valor > INT_MAX)
         return 0;
 
-
     while (isspace((unsigned char)*fim))
         fim++;
 
@@ -103,10 +102,12 @@ static int lerOpcao(void)
     return opcao;
 }
 
-static void menuVeiculos(Veiculo **veiculos, int *total, int *capacidade) {
+static void menuVeiculos(Veiculo **veiculos, int *total, int *capacidade)
+{
     int opcao;
 
-    do {
+    do
+    {
         printf("\n====================================\n");
         printf("       GERENCIAR VEICULOS\n");
         printf("====================================\n");
@@ -119,34 +120,37 @@ static void menuVeiculos(Veiculo **veiculos, int *total, int *capacidade) {
         printf("Escolha uma opcao: ");
         opcao = lerOpcao();
 
-        switch (opcao) {
-            case 1:
-                cadastrarVeiculo(veiculos, total, capacidade);
-                break;
-            case 2:
-                consultarVeiculo(*veiculos, *total);
-                break;
-            case 3:
-                alterarVeiculo(*veiculos, *total);
-                break;
-            case 4:
-                removerVeiculo(veiculos, total, capacidade);
-                break;
-            case 5:
-                listarVeiculos(*veiculos, *total);
-                break;
-            case 0:
-                break;
-            default:
-                printf("Opcao invalida.\n");
+        switch (opcao)
+        {
+        case 1:
+            cadastrarVeiculo(veiculos, total, capacidade);
+            break;
+        case 2:
+            consultarVeiculo(*veiculos, *total);
+            break;
+        case 3:
+            alterarVeiculo(*veiculos, *total);
+            break;
+        case 4:
+            removerVeiculo(veiculos, total, capacidade);
+            break;
+        case 5:
+            listarVeiculos(*veiculos, *total);
+            break;
+        case 0:
+            break;
+        default:
+            printf("Opcao invalida.\n");
         }
     } while (opcao != 0);
 }
 
-static void menuClientes(Cliente **clientes, int *total, int *capacidade) {
+static void menuClientes(Cliente **clientes, int *total, int *capacidade)
+{
     int opcao;
 
-    do {
+    do
+    {
         printf("\n====================================\n");
         printf("       GERENCIAR CLIENTES\n");
         printf("====================================\n");
@@ -159,26 +163,27 @@ static void menuClientes(Cliente **clientes, int *total, int *capacidade) {
         printf("Escolha uma opcao: ");
         opcao = lerOpcao();
 
-        switch (opcao) {
-            case 1:
-                cadastrarCliente(clientes, total, capacidade);
-                break;
-            case 2:
-                consultarCliente(*clientes, *total);
-                break;
-            case 3:
-                alterarCliente(*clientes, *total);
-                break;
-            case 4:
-                removerCliente(clientes, total, capacidade);
-                break;
-            case 5:
-                listarClientes(*clientes, *total);
-                break;
-            case 0:
-                break;
-            default:
-                printf("Opcao invalida.\n");
+        switch (opcao)
+        {
+        case 1:
+            cadastrarCliente(clientes, total, capacidade);
+            break;
+        case 2:
+            consultarCliente(*clientes, *total);
+            break;
+        case 3:
+            alterarCliente(*clientes, *total);
+            break;
+        case 4:
+            removerCliente(clientes, total, capacidade);
+            break;
+        case 5:
+            listarClientes(*clientes, *total);
+            break;
+        case 0:
+            break;
+        default:
+            printf("Opcao invalida.\n");
         }
     } while (opcao != 0);
 }
@@ -186,19 +191,12 @@ static void menuClientes(Cliente **clientes, int *total, int *capacidade) {
 static void menuVendas(
     Venda **vendas, int *totalVendas, int *capacidadeVendas,
     const Veiculo *veiculos, int totalVeiculos,
-    const Cliente *clientes, int totalClientes
-) {
+    const Cliente *clientes, int totalClientes)
+{
     int opcao;
 
-    (void)vendas;
-    (void)totalVendas;
-    (void)capacidadeVendas;
-    (void)veiculos;
-    (void)totalVeiculos;
-    (void)clientes;
-    (void)totalClientes;
-
-    do {
+    do
+    {
         printf("\n====================================\n");
         printf("        GERENCIAR VENDAS\n");
         printf("====================================\n");
@@ -211,9 +209,23 @@ static void menuVendas(
         printf("Escolha uma opcao: ");
         opcao = lerOpcao();
 
-        if (opcao >= 1 && opcao <= 5) {
+        switch (opcao)
+        {
+        case 1:
+            cadastrarVenda(
+                vendas, totalVendas, capacidadeVendas,
+                veiculos, totalVeiculos,
+                clientes, totalClientes);
+            break;
+        case 2:
+        case 3:
+        case 4:
+        case 5:
             printf("Funcionalidade ainda nao integrada.\n");
-        } else if (opcao != 0) {
+            break;
+        case 0:
+            break;
+        default:
             printf("Opcao invalida.\n");
         }
     } while (opcao != 0);
@@ -222,8 +234,8 @@ static void menuVendas(
 static void menuConsultasVendas(
     const Venda *vendas, int totalVendas,
     const Veiculo *veiculos, int totalVeiculos,
-    const Cliente *clientes, int totalClientes
-) {
+    const Cliente *clientes, int totalClientes)
+{
     int opcao;
 
     (void)vendas;
@@ -233,7 +245,8 @@ static void menuConsultasVendas(
     (void)clientes;
     (void)totalClientes;
 
-    do {
+    do
+    {
         printf("\n====================================\n");
         printf("     CONSULTAR VENDAS POR CRITERIO\n");
         printf("====================================\n");
@@ -244,9 +257,12 @@ static void menuConsultasVendas(
         printf("Escolha uma opcao: ");
         opcao = lerOpcao();
 
-        if (opcao >= 1 && opcao <= 3) {
+        if (opcao >= 1 && opcao <= 3)
+        {
             printf("Consulta ainda nao integrada.\n");
-        } else if (opcao != 0) {
+        }
+        else if (opcao != 0)
+        {
             printf("Opcao invalida.\n");
         }
     } while (opcao != 0);
@@ -255,8 +271,8 @@ static void menuConsultasVendas(
 static void menuRelatoriosVendas(
     const Venda *vendas, int totalVendas,
     const Veiculo *veiculos, int totalVeiculos,
-    const Cliente *clientes, int totalClientes
-) {
+    const Cliente *clientes, int totalClientes)
+{
     int opcao;
 
     (void)vendas;
@@ -266,7 +282,8 @@ static void menuRelatoriosVendas(
     (void)clientes;
     (void)totalClientes;
 
-    do {
+    do
+    {
         printf("\n====================================\n");
         printf("        RELATORIOS DE VENDAS\n");
         printf("====================================\n");
@@ -277,9 +294,12 @@ static void menuRelatoriosVendas(
         printf("Escolha uma opcao: ");
         opcao = lerOpcao();
 
-        if (opcao >= 1 && opcao <= 3) {
+        if (opcao >= 1 && opcao <= 3)
+        {
             printf("Relatorio ainda nao integrado.\n");
-        } else if (opcao != 0) {
+        }
+        else if (opcao != 0)
+        {
             printf("Opcao invalida.\n");
         }
     } while (opcao != 0);
@@ -288,11 +308,12 @@ static void menuRelatoriosVendas(
 void menuPrincipal(
     Veiculo **veiculos, int *totalVeiculos, int *capacidadeVeiculos,
     Cliente **clientes, int *totalClientes, int *capacidadeClientes,
-    Venda **vendas, int *totalVendas, int *capacidadeVendas
-) {
+    Venda **vendas, int *totalVendas, int *capacidadeVendas)
+{
     int opcao;
 
-    do {
+    do
+    {
         printf("\n====================================\n");
         printf("   SISTEMA DE CONCESSIONARIA\n");
         printf("====================================\n");
@@ -307,44 +328,42 @@ void menuPrincipal(
         printf("Escolha uma opcao: ");
         opcao = lerOpcao();
 
-        switch (opcao) {
-            case 1:
-                menuVeiculos(veiculos, totalVeiculos, capacidadeVeiculos);
-                break;
-            case 2:
-                menuClientes(clientes, totalClientes, capacidadeClientes);
-                break;
-            case 3:
-                menuVendas(
-                    vendas, totalVendas, capacidadeVendas,
-                    *veiculos, *totalVeiculos,
-                    *clientes, *totalClientes
-                );
-                break;
-            case 4:
-                listarVeiculos(*veiculos, *totalVeiculos);
-                break;
-            case 5:
-                listarClientes(*clientes, *totalClientes);
-                break;
-            case 6:
-                menuConsultasVendas(
-                    *vendas, *totalVendas,
-                    *veiculos, *totalVeiculos,
-                    *clientes, *totalClientes
-                );
-                break;
-            case 7:
-                menuRelatoriosVendas(
-                    *vendas, *totalVendas,
-                    *veiculos, *totalVeiculos,
-                    *clientes, *totalClientes
-                );
-                break;
-            case 0:
-                break;
-            default:
-                printf("Opcao invalida.\n");
+        switch (opcao)
+        {
+        case 1:
+            menuVeiculos(veiculos, totalVeiculos, capacidadeVeiculos);
+            break;
+        case 2:
+            menuClientes(clientes, totalClientes, capacidadeClientes);
+            break;
+        case 3:
+            menuVendas(
+                vendas, totalVendas, capacidadeVendas,
+                *veiculos, *totalVeiculos,
+                *clientes, *totalClientes);
+            break;
+        case 4:
+            listarVeiculos(*veiculos, *totalVeiculos);
+            break;
+        case 5:
+            listarClientes(*clientes, *totalClientes);
+            break;
+        case 6:
+            menuConsultasVendas(
+                *vendas, *totalVendas,
+                *veiculos, *totalVeiculos,
+                *clientes, *totalClientes);
+            break;
+        case 7:
+            menuRelatoriosVendas(
+                *vendas, *totalVendas,
+                *veiculos, *totalVeiculos,
+                *clientes, *totalClientes);
+            break;
+        case 0:
+            break;
+        default:
+            printf("Opcao invalida.\n");
         }
     } while (opcao != 0);
 }

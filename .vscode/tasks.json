@@ -13,6 +13,7 @@
                 "menus.c",
                 "veiculos.c",
                 "clientes.c",
+                "vendas.c",
                 "arquivos.c",
                 "-o",
                 "concessionaria"

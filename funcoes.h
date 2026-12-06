@@ -19,17 +19,16 @@ void consultarCliente(const Cliente *clientes, int total);
 void alterarCliente(Cliente *clientes, int total);
 void removerCliente(Cliente **clientes, int *total, int *capacidade);
 void listarClientes(const Cliente *clientes, int total);
+int buscarVenda(const Venda *vendas, int total, int codigo);
 
 int carregarDados(
     Veiculo **veiculos, int *totalVeiculos, int *capacidadeVeiculos,
     Cliente **clientes, int *totalClientes, int *capacidadeClientes,
-    Venda **vendas, int *totalVendas, int *capacidadeVendas
-);
+    Venda **vendas, int *totalVendas, int *capacidadeVendas);
 
 int salvarDados(
     const Veiculo *veiculos, int totalVeiculos,
     const Cliente *clientes, int totalClientes,
-    const Venda *vendas, int totalVendas
-);
+    const Venda *vendas, int totalVendas);
 
 #endif

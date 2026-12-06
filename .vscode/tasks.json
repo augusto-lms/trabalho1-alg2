@@ -6,6 +6,7 @@
             "type": "shell",
             "command": "gcc",
             "args": [
+                "-std=c11",
                 "-Wall",
                 "-Wextra",
                 "main.c",

@@ -183,8 +183,20 @@ static void menuClientes(Cliente **clientes, int *total, int *capacidade) {
     } while (opcao != 0);
 }
 
-static void menuVendas(void) {
+static void menuVendas(
+    Venda **vendas, int *totalVendas, int *capacidadeVendas,
+    const Veiculo *veiculos, int totalVeiculos,
+    const Cliente *clientes, int totalClientes
+) {
     int opcao;
+
+    (void)vendas;
+    (void)totalVendas;
+    (void)capacidadeVendas;
+    (void)veiculos;
+    (void)totalVeiculos;
+    (void)clientes;
+    (void)totalClientes;
 
     do {
         printf("\n====================================\n");
@@ -207,8 +219,19 @@ static void menuVendas(void) {
     } while (opcao != 0);
 }
 
-static void menuConsultasVendas(void) {
+static void menuConsultasVendas(
+    const Venda *vendas, int totalVendas,
+    const Veiculo *veiculos, int totalVeiculos,
+    const Cliente *clientes, int totalClientes
+) {
     int opcao;
+
+    (void)vendas;
+    (void)totalVendas;
+    (void)veiculos;
+    (void)totalVeiculos;
+    (void)clientes;
+    (void)totalClientes;
 
     do {
         printf("\n====================================\n");
@@ -229,8 +252,19 @@ static void menuConsultasVendas(void) {
     } while (opcao != 0);
 }
 
-static void menuRelatoriosVendas(void) {
+static void menuRelatoriosVendas(
+    const Venda *vendas, int totalVendas,
+    const Veiculo *veiculos, int totalVeiculos,
+    const Cliente *clientes, int totalClientes
+) {
     int opcao;
+
+    (void)vendas;
+    (void)totalVendas;
+    (void)veiculos;
+    (void)totalVeiculos;
+    (void)clientes;
+    (void)totalClientes;
 
     do {
         printf("\n====================================\n");
@@ -258,10 +292,6 @@ void menuPrincipal(
 ) {
     int opcao;
 
-    (void)vendas;
-    (void)totalVendas;
-    (void)capacidadeVendas;
-
     do {
         printf("\n====================================\n");
         printf("   SISTEMA DE CONCESSIONARIA\n");
@@ -285,7 +315,11 @@ void menuPrincipal(
                 menuClientes(clientes, totalClientes, capacidadeClientes);
                 break;
             case 3:
-                menuVendas();
+                menuVendas(
+                    vendas, totalVendas, capacidadeVendas,
+                    *veiculos, *totalVeiculos,
+                    *clientes, *totalClientes
+                );
                 break;
             case 4:
                 listarVeiculos(*veiculos, *totalVeiculos);
@@ -294,10 +328,18 @@ void menuPrincipal(
                 listarClientes(*clientes, *totalClientes);
                 break;
             case 6:
-                menuConsultasVendas();
+                menuConsultasVendas(
+                    *vendas, *totalVendas,
+                    *veiculos, *totalVeiculos,
+                    *clientes, *totalClientes
+                );
                 break;
             case 7:
-                menuRelatoriosVendas();
+                menuRelatoriosVendas(
+                    *vendas, *totalVendas,
+                    *veiculos, *totalVeiculos,
+                    *clientes, *totalClientes
+                );
                 break;
             case 0:
                 break;

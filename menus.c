@@ -145,7 +145,7 @@ static void menuVeiculos(Veiculo **veiculos, int *total, int *capacidade)
     } while (opcao != 0);
 }
 
-static void menuClientes(Cliente **clientes, int *total, int *capacidade)
+static void menuClientes(Cliente **clientes, int *total, int *capacidade, const Venda *vendas, int totalVendas)
 {
     int opcao;
 
@@ -175,7 +175,7 @@ static void menuClientes(Cliente **clientes, int *total, int *capacidade)
             alterarCliente(*clientes, *total);
             break;
         case 4:
-            removerCliente(clientes, total, capacidade);
+            removerCliente(clientes, total, capacidade, vendas, totalVendas);
             break;
         case 5:
             listarClientes(*clientes, *total);
@@ -334,7 +334,7 @@ void menuPrincipal(
             menuVeiculos(veiculos, totalVeiculos, capacidadeVeiculos);
             break;
         case 2:
-            menuClientes(clientes, totalClientes, capacidadeClientes);
+            menuClientes(clientes, totalClientes, capacidadeClientes, *vendas, *totalVendas);
             break;
         case 3:
             menuVendas(

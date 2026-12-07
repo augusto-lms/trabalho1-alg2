@@ -17,7 +17,7 @@ void listarVeiculos(const Veiculo *veiculos, int total);
 void cadastrarCliente(Cliente **clientes, int *total, int *capacidade);
 void consultarCliente(const Cliente *clientes, int total);
 void alterarCliente(Cliente *clientes, int total);
-void removerCliente(Cliente **clientes, int *total, int *capacidade);
+void removerCliente(Cliente **clientes, int *total, int *capacidade, const Venda *vendas, int totalVendas);
 void listarClientes(const Cliente *clientes, int total);
 int buscarVenda(const Venda *vendas, int total, int codigo);
 void cadastrarVenda(

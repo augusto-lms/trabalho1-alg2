@@ -102,7 +102,7 @@ static int lerOpcao(void)
     return opcao;
 }
 
-static void menuVeiculos(Veiculo **veiculos, int *total, int *capacidade)
+static void menuVeiculos(Veiculo **veiculos, int *total, int *capacidade, const Venda *vendas, int totalVendas)
 {
     int opcao;
 
@@ -132,7 +132,7 @@ static void menuVeiculos(Veiculo **veiculos, int *total, int *capacidade)
             alterarVeiculo(*veiculos, *total);
             break;
         case 4:
-            removerVeiculo(veiculos, total, capacidade);
+            removerVeiculo(veiculos, total, capacidade, vendas, totalVendas);
             break;
         case 5:
             listarVeiculos(*veiculos, *total);
@@ -347,7 +347,7 @@ void menuPrincipal(
         switch (opcao)
         {
         case 1:
-            menuVeiculos(veiculos, totalVeiculos, capacidadeVeiculos);
+            menuVeiculos(veiculos, totalVeiculos, capacidadeVeiculos, *vendas, *totalVendas);
             break;
         case 2:
             menuClientes(clientes, totalClientes, capacidadeClientes, *vendas, *totalVendas);

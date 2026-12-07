@@ -24,6 +24,7 @@ void cadastrarVenda(
     Venda **vendas, int *total, int *capacidade,
     const Veiculo *veiculos, int totalVeiculos,
     const Cliente *clientes, int totalClientes);
+    void consultarVendasPorCPF(const Venda *vendas, int totalVendas);
 
 int carregarDados(
     Veiculo **veiculos, int *totalVeiculos, int *capacidadeVeiculos,

@@ -1,3 +1,4 @@
+
 #include <ctype.h>
 #include <errno.h>
 #include <limits.h>
@@ -238,8 +239,6 @@ static void menuConsultasVendas(
 {
     int opcao;
 
-    (void)vendas;
-    (void)totalVendas;
     (void)veiculos;
     (void)totalVeiculos;
     (void)clientes;
@@ -257,12 +256,18 @@ static void menuConsultasVendas(
         printf("Escolha uma opcao: ");
         opcao = lerOpcao();
 
-        if (opcao >= 1 && opcao <= 3)
+        switch (opcao)
         {
+        case 1:
+            consultarVendasPorCPF(vendas, totalVendas);
+            break;
+        case 2:
+        case 3:
             printf("Consulta ainda nao integrada.\n");
-        }
-        else if (opcao != 0)
-        {
+            break;
+        case 0:
+            break;
+        default:
             printf("Opcao invalida.\n");
         }
     } while (opcao != 0);

@@ -1,4 +1,3 @@
-
 #include <ctype.h>
 #include <errno.h>
 #include <limits.h>
@@ -303,6 +302,11 @@ static void menuRelatoriosVendas(
                 clientes, totalClientes);
             break;
         case 2:
+            gerarRelatorioPorVeiculo(
+                vendas, totalVendas,
+                veiculos, totalVeiculos,
+                clientes, totalClientes);
+            break;
         case 3:
             printf("Relatorio ainda nao integrado.\n");
             break;

@@ -7,6 +7,7 @@ int lerTexto(char *texto, int tamanho);
 int lerInteiro(int *numero);
 int lerReal(float *numero);
 int normalizarCPF(char *cpf);
+int dataValida(const char *data);
 
 void cadastrarVeiculo(Veiculo **veiculos, int *total, int *capacidade);
 void consultarVeiculo(const Veiculo *veiculos, int total);
@@ -24,8 +25,10 @@ void cadastrarVenda(
     Venda **vendas, int *total, int *capacidade,
     const Veiculo *veiculos, int totalVeiculos,
     const Cliente *clientes, int totalClientes);
-    void consultarVendasPorCPF(const Venda *vendas, int totalVendas);
-    void consultarVendasPorVeiculo(const Venda *vendas, int totalVendas);
+
+void consultarVendasPorCPF(const Venda *vendas, int totalVendas);
+void consultarVendasPorVeiculo(const Venda *vendas, int totalVendas);
+void consultarVendasPorData(const Venda *vendas, int totalVendas);
 
 int carregarDados(
     Veiculo **veiculos, int *totalVeiculos, int *capacidadeVeiculos,

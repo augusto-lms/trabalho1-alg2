@@ -265,7 +265,7 @@ static void menuConsultasVendas(
             consultarVendasPorVeiculo(vendas, totalVendas);
             break;
         case 3:
-            printf("Consulta ainda nao integrada.\n");
+            consultarVendasPorData(vendas, totalVendas);
             break;
         case 0:
             break;

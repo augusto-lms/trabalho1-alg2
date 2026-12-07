@@ -13,6 +13,9 @@
                 "menus.c",
                 "veiculos.c",
                 "clientes.c",
+                "vendas.c",
+                "consultas.c",
+                "relatorios.c",
                 "arquivos.c",
                 "-o",
                 "concessionaria"

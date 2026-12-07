@@ -101,7 +101,7 @@ void alterarVeiculo(Veiculo *veiculos, int total)
     printf("Veiculo nao encontrado.\n");
 }
 
-void removerVeiculo(Veiculo **veiculos, int *total, int *capacidade)
+void removerVeiculo(Veiculo **veiculos, int *total, int *capacidade, const Venda *vendas, int totalVendas)
 {
     int codigolido;
 
@@ -116,6 +116,15 @@ void removerVeiculo(Veiculo **veiculos, int *total, int *capacidade)
     {
         if ((*veiculos)[i].codigo == codigolido)
         {
+            for (int j = 0; j < totalVendas; j++)
+            {
+                if (vendas[j].codigoVeiculo == codigolido)
+                {
+                    printf("Veiculo vinculado a uma venda. Remocao nao permitida.\n");
+                    return;
+                }
+            }
+
             if (*capacidade - (*total - 1) > INCREMENTO)
             {
                 int novaCapacidade = *total - 1 + INCREMENTO;

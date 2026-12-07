@@ -142,7 +142,7 @@ void alterarCliente(Cliente *clientes, int total)
     printf("Cliente nao encontrado.\n");
 }
 
-void removerCliente(Cliente **clientes, int *total, int *capacidade)
+void removerCliente(Cliente **clientes, int *total, int *capacidade, const Venda *vendas, int totalVendas)
 {
     char cpfLido[15];
 
@@ -157,6 +157,15 @@ void removerCliente(Cliente **clientes, int *total, int *capacidade)
     {
         if (mesmoCPF((*clientes)[i].cpf, cpfLido))
         {
+            for (int j = 0; j < totalVendas; j++)
+            {
+                if (mesmoCPF(vendas[j].cpfCliente, cpfLido))
+                {
+                    printf("Cliente vinculado a uma venda. Remocao nao permitida.\n");
+                    return;
+                }
+            }
+
             if (*capacidade - (*total - 1) > INCREMENTO)
             {
                 int novaCapacidade = *total - 1 + INCREMENTO;

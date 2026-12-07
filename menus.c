@@ -282,13 +282,6 @@ static void menuRelatoriosVendas(
 {
     int opcao;
 
-    (void)vendas;
-    (void)totalVendas;
-    (void)veiculos;
-    (void)totalVeiculos;
-    (void)clientes;
-    (void)totalClientes;
-
     do
     {
         printf("\n====================================\n");
@@ -301,12 +294,21 @@ static void menuRelatoriosVendas(
         printf("Escolha uma opcao: ");
         opcao = lerOpcao();
 
-        if (opcao >= 1 && opcao <= 3)
+        switch (opcao)
         {
+        case 1:
+            gerarRelatorioPorCPF(
+                vendas, totalVendas,
+                veiculos, totalVeiculos,
+                clientes, totalClientes);
+            break;
+        case 2:
+        case 3:
             printf("Relatorio ainda nao integrado.\n");
-        }
-        else if (opcao != 0)
-        {
+            break;
+        case 0:
+            break;
+        default:
             printf("Opcao invalida.\n");
         }
     } while (opcao != 0);

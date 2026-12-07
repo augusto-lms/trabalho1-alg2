@@ -3,7 +3,35 @@
 #include "estruturas.h"
 #include "funcoes.h"
 
-void consultarVendasPorCPF(const Venda *vendas, int totalVendas)
+void mostrarDadosRelacionados(
+    const Venda *venda,
+    const Veiculo *veiculos, int totalVeiculos,
+    const Cliente *clientes, int totalClientes)
+{
+    for (int j = 0; j < totalClientes; j++)
+    {
+        if (strcmp(clientes[j].cpf, venda->cpfCliente) == 0)
+        {
+            printf("Nome do cliente: %s\n", clientes[j].nome);
+            break;
+        }
+    }
+
+    for (int j = 0; j < totalVeiculos; j++)
+    {
+        if (veiculos[j].codigo == venda->codigoVeiculo)
+        {
+            printf("Modelo do veiculo: %s\n", veiculos[j].modelo);
+            printf("Ano do veiculo: %d\n", veiculos[j].ano);
+            break;
+        }
+    }
+}
+
+void consultarVendasPorCPF(
+    const Venda *vendas, int totalVendas,
+    const Veiculo *veiculos, int totalVeiculos,
+    const Cliente *clientes, int totalClientes)
 {
     char cpfLido[15];
     int encontrou = 0;
@@ -24,6 +52,7 @@ void consultarVendasPorCPF(const Venda *vendas, int totalVendas)
             printf("CPF do cliente: %s\n", vendas[i].cpfCliente);
             printf("Data da venda: %s\n", vendas[i].data);
             printf("Valor da venda: R$ %.2f\n", vendas[i].valor);
+            mostrarDadosRelacionados(&vendas[i], veiculos, totalVeiculos, clientes, totalClientes);
 
             encontrou = 1;
         }
@@ -35,7 +64,10 @@ void consultarVendasPorCPF(const Venda *vendas, int totalVendas)
     }
 }
 
-void consultarVendasPorVeiculo(const Venda *vendas, int totalVendas)
+void consultarVendasPorVeiculo(
+    const Venda *vendas, int totalVendas,
+    const Veiculo *veiculos, int totalVeiculos,
+    const Cliente *clientes, int totalClientes)
 {
     int codigoLido;
     int encontrou = 0;
@@ -56,6 +88,7 @@ void consultarVendasPorVeiculo(const Venda *vendas, int totalVendas)
             printf("CPF do cliente: %s\n", vendas[i].cpfCliente);
             printf("Data da venda: %s\n", vendas[i].data);
             printf("Valor da venda: R$ %.2f\n", vendas[i].valor);
+            mostrarDadosRelacionados(&vendas[i], veiculos, totalVeiculos, clientes, totalClientes);
 
             encontrou = 1;
         }
@@ -66,7 +99,11 @@ void consultarVendasPorVeiculo(const Venda *vendas, int totalVendas)
         printf("Nenhuma venda encontrada para esse veiculo.\n");
     }
 }
-void consultarVendasPorData(const Venda *vendas, int totalVendas)
+
+void consultarVendasPorData(
+    const Venda *vendas, int totalVendas,
+    const Veiculo *veiculos, int totalVeiculos,
+    const Cliente *clientes, int totalClientes)
 {
     char dataLida[11];
     int encontrou = 0;
@@ -87,6 +124,7 @@ void consultarVendasPorData(const Venda *vendas, int totalVendas)
             printf("CPF do cliente: %s\n", vendas[i].cpfCliente);
             printf("Data da venda: %s\n", vendas[i].data);
             printf("Valor da venda: R$ %.2f\n", vendas[i].valor);
+            mostrarDadosRelacionados(&vendas[i], veiculos, totalVeiculos, clientes, totalClientes);
 
             encontrou = 1;
         }
@@ -94,6 +132,6 @@ void consultarVendasPorData(const Venda *vendas, int totalVendas)
 
     if (!encontrou)
     {
-        printf("Nenhuma venda encontrada para essa data.\n");
+        printf("Nenhuma venda encontrada para essa data\n");
     }
 }

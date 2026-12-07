@@ -33,9 +33,18 @@ void alterarVenda(
 void removerVenda(Venda **vendas, int *total, int *capacidade);
 void listarVendas(const Venda *vendas, int total);
 
-void consultarVendasPorCPF(const Venda *vendas, int totalVendas);
-void consultarVendasPorVeiculo(const Venda *vendas, int totalVendas);
-void consultarVendasPorData(const Venda *vendas, int totalVendas);
+void consultarVendasPorCPF(
+    const Venda *vendas, int totalVendas,
+    const Veiculo *veiculos, int totalVeiculos,
+    const Cliente *clientes, int totalClientes);
+void consultarVendasPorVeiculo(
+    const Venda *vendas, int totalVendas,
+    const Veiculo *veiculos, int totalVeiculos,
+    const Cliente *clientes, int totalClientes);
+void consultarVendasPorData(
+    const Venda *vendas, int totalVendas,
+    const Veiculo *veiculos, int totalVeiculos,
+    const Cliente *clientes, int totalClientes);
 
 void gerarRelatorioPorCPF(
     const Venda *vendas, int totalVendas,

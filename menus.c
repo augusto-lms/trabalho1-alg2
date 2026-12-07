@@ -247,11 +247,6 @@ static void menuConsultasVendas(
 {
     int opcao;
 
-    (void)veiculos;
-    (void)totalVeiculos;
-    (void)clientes;
-    (void)totalClientes;
-
     do
     {
         printf("\n====================================\n");
@@ -267,13 +262,22 @@ static void menuConsultasVendas(
         switch (opcao)
         {
         case 1:
-            consultarVendasPorCPF(vendas, totalVendas);
+            consultarVendasPorCPF(
+                vendas, totalVendas,
+                veiculos, totalVeiculos,
+                clientes, totalClientes);
             break;
         case 2:
-            consultarVendasPorVeiculo(vendas, totalVendas);
+            consultarVendasPorVeiculo(
+                vendas, totalVendas,
+                veiculos, totalVeiculos,
+                clientes, totalClientes);
             break;
         case 3:
-            consultarVendasPorData(vendas, totalVendas);
+            consultarVendasPorData(
+                vendas, totalVendas,
+                veiculos, totalVeiculos,
+                clientes, totalClientes);
             break;
         case 0:
             break;

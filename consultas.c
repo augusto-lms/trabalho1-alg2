@@ -34,3 +34,35 @@ void consultarVendasPorCPF(const Venda *vendas, int totalVendas)
         printf("Nenhuma venda encontrada para esse CPF.\n");
     }
 }
+
+void consultarVendasPorVeiculo(const Venda *vendas, int totalVendas)
+{
+    int codigoLido;
+    int encontrou = 0;
+
+    printf("Digite o codigo do veiculo: ");
+    if (!lerInteiro(&codigoLido))
+    {
+        printf("Codigo invalido.\n");
+        return;
+    }
+
+    for (int i = 0; i < totalVendas; i++)
+    {
+        if (vendas[i].codigoVeiculo == codigoLido)
+        {
+            printf("\nCodigo da venda: %d\n", vendas[i].codigo);
+            printf("Codigo do veiculo: %d\n", vendas[i].codigoVeiculo);
+            printf("CPF do cliente: %s\n", vendas[i].cpfCliente);
+            printf("Data da venda: %s\n", vendas[i].data);
+            printf("Valor da venda: R$ %.2f\n", vendas[i].valor);
+
+            encontrou = 1;
+        }
+    }
+
+    if (!encontrou)
+    {
+        printf("Nenhuma venda encontrada para esse veiculo.\n");
+    }
+}

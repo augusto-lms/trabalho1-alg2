@@ -308,7 +308,10 @@ static void menuRelatoriosVendas(
                 clientes, totalClientes);
             break;
         case 3:
-            printf("Relatorio ainda nao integrado.\n");
+            gerarRelatorioPorData(
+                vendas, totalVendas,
+                veiculos, totalVeiculos,
+                clientes, totalClientes);
             break;
         case 0:
             break;

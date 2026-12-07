@@ -146,3 +146,75 @@ void gerarRelatorioPorVeiculo(
 
     printf("Relatorio gerado com sucesso.\n");
 }
+
+void gerarRelatorioPorData(
+    const Venda *vendas, int totalVendas,
+    const Veiculo *veiculos, int totalVeiculos,
+    const Cliente *clientes, int totalClientes)
+{
+    char dataLida[11];
+    int encontrou = 0;
+
+    printf("Digite a data da venda (dd/mm/aaaa): ");
+    if (!lerTexto(dataLida, sizeof(dataLida)) || !dataValida(dataLida))
+    {
+        printf("Data invalida.\n");
+        return;
+    }
+
+    FILE *arquivo = fopen("relatorio_data.txt", "w");
+
+    if (arquivo == NULL)
+    {
+        printf("Erro ao criar o relatorio.\n");
+        return;
+    }
+
+    fprintf(arquivo, "RELATORIO DE VENDAS POR DATA\n");
+    fprintf(arquivo, "Data pesquisada: %s\n", dataLida);
+
+    for (int i = 0; i < totalVendas; i++)
+    {
+        if (strcmp(vendas[i].data, dataLida) == 0)
+        {
+            fprintf(arquivo, "\nCodigo da venda: %d\n", vendas[i].codigo);
+            fprintf(arquivo, "Data da venda: %s\n", vendas[i].data);
+            fprintf(arquivo, "Valor da venda: R$ %.2f\n", vendas[i].valor);
+
+            for (int j = 0; j < totalClientes; j++)
+            {
+                if (strcmp(clientes[j].cpf, vendas[i].cpfCliente) == 0)
+                {
+                    fprintf(arquivo, "CPF: %s\n", clientes[j].cpf);
+                    fprintf(arquivo, "Nome: %s\n", clientes[j].nome);
+                    fprintf(arquivo, "Telefone: %s\n", clientes[j].telefone);
+                    fprintf(arquivo, "Email: %s\n", clientes[j].email);
+                    break;
+                }
+            }
+
+            for (int j = 0; j < totalVeiculos; j++)
+            {
+                if (veiculos[j].codigo == vendas[i].codigoVeiculo)
+                {
+                    fprintf(arquivo, "Codigo do veiculo: %d\n", veiculos[j].codigo);
+                    fprintf(arquivo, "Modelo: %s\n", veiculos[j].modelo);
+                    fprintf(arquivo, "Ano: %d\n", veiculos[j].ano);
+                    fprintf(arquivo, "Preco: R$ %.2f\n", veiculos[j].preco);
+                    break;
+                }
+            }
+
+            encontrou = 1;
+        }
+    }
+
+    if (!encontrou)
+    {
+        fprintf(arquivo, "\nNenhuma venda encontrada para essa data.\n");
+    }
+
+    fclose(arquivo);
+
+    printf("Relatorio gerado com sucesso.\n");
+}

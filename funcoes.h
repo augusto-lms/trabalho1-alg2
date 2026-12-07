@@ -39,7 +39,10 @@ void gerarRelatorioPorVeiculo(
     const Venda *vendas, int totalVendas,
     const Veiculo *veiculos, int totalVeiculos,
     const Cliente *clientes, int totalClientes);
-
+void gerarRelatorioPorData(
+    const Venda *vendas, int totalVendas,
+    const Veiculo *veiculos, int totalVeiculos,
+    const Cliente *clientes, int totalClientes);
 int carregarDados(
     Veiculo **veiculos, int *totalVeiculos, int *capacidadeVeiculos,
     Cliente **clientes, int *totalClientes, int *capacidadeClientes,

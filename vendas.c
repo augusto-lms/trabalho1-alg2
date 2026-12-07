@@ -1,4 +1,3 @@
-
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -148,4 +147,146 @@ void cadastrarVenda(
     (*total)++;
 
     printf("Venda cadastrada\n");
+}
+
+void mostrarVenda(const Venda *venda)
+{
+    printf("Codigo: %d\n", venda->codigo);
+    printf("Veiculo: %d\n", venda->codigoVeiculo);
+    printf("CPF Cliente: %s\n", venda->cpfCliente);
+    printf("Data: %s\n", venda->data);
+    printf("Valor: R$ %.2f\n", venda->valor);
+}
+
+void listarVendas(const Venda *vendas, int total)
+{
+    if (total == 0)
+    {
+        printf("Nao ha vendas cadastradas\n");
+        return;
+    }
+
+    for (int i = 0; i < total; i++)
+    {
+        printf("\nVenda %d\n", i + 1);
+        mostrarVenda(&vendas[i]);
+    }
+}
+
+void consultarVenda(const Venda *vendas, int total)
+{
+    int codigoLido;
+    int indice;
+
+    printf("Digite o codigo da venda que quer consultar: ");
+    if (!lerInteiro(&codigoLido))
+    {
+        printf("Codigo invalido\n");
+        return;
+    }
+
+    indice = buscarVenda(vendas, total, codigoLido);
+    if (indice == -1)
+    {
+        printf("Venda nao encontrada\n");
+        return;
+    }
+
+    printf("Venda encontrada\n");
+    mostrarVenda(&vendas[indice]);
+}
+
+void alterarVenda(
+    Venda *vendas, int total,
+    const Veiculo *veiculos, int totalVeiculos,
+    const Cliente *clientes, int totalClientes)
+{
+    int codigoLido;
+    int indice;
+    Venda novo;
+
+    printf("Digite o codigo da venda que quer alterar: ");
+    if (!lerInteiro(&codigoLido))
+    {
+        printf("Codigo invalido\n");
+        return;
+    }
+
+    indice = buscarVenda(vendas, total, codigoLido);
+    if (indice == -1)
+    {
+        printf("Venda nao encontrada\n");
+        return;
+    }
+
+    printf("Venda encontrada\n");
+    mostrarVenda(&vendas[indice]);
+    printf("\nDigite os novos dados\n");
+
+    novo = vendas[indice];
+
+    if (!lerDadosVenda(&novo, veiculos, totalVeiculos, clientes, totalClientes))
+        return;
+
+    vendas[indice] = novo;
+
+    printf("Venda alterada\n");
+}
+
+void removerVenda(Venda **vendas, int *total, int *capacidade)
+{
+    int codigoLido;
+    int indice;
+    char resposta[4];
+
+    printf("Digite o codigo da venda que quer remover: ");
+    if (!lerInteiro(&codigoLido))
+    {
+        printf("Codigo invalido\n");
+        return;
+    }
+
+    indice = buscarVenda(*vendas, *total, codigoLido);
+    if (indice == -1)
+    {
+        printf("Venda nao encontrada\n");
+        return;
+    }
+
+    printf("Venda encontrada\n");
+    mostrarVenda(&(*vendas)[indice]);
+
+    printf("Deseja realmente remover? (S/N): ");
+    if (!lerTexto(resposta, sizeof(resposta)) ||
+        (resposta[0] != 'S' && resposta[0] != 's') || resposta[1] != '\0')
+    {
+        printf("Remocao cancelada\n");
+        return;
+    }
+
+    if (*capacidade - (*total - 1) > INCREMENTO)
+    {
+        int novaCapacidade = *total - 1 + INCREMENTO;
+
+        Venda *temporario = realloc(
+            *vendas, novaCapacidade * sizeof(Venda));
+
+        if (temporario == NULL)
+        {
+            printf("Erro de memoria, remocao cancelada\n");
+            return;
+        }
+
+        *vendas = temporario;
+        *capacidade = novaCapacidade;
+    }
+
+    for (int j = indice; j < *total - 1; j++)
+    {
+        (*vendas)[j] = (*vendas)[j + 1];
+    }
+
+    (*total)--;
+
+    printf("Venda removida\n");
 }

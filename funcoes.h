@@ -24,6 +24,13 @@ void cadastrarVenda(
     Venda **vendas, int *total, int *capacidade,
     const Veiculo *veiculos, int totalVeiculos,
     const Cliente *clientes, int totalClientes);
+void consultarVenda(const Venda *vendas, int total);
+void alterarVenda(
+    Venda *vendas, int total,
+    const Veiculo *veiculos, int totalVeiculos,
+    const Cliente *clientes, int totalClientes);
+void removerVenda(Venda **vendas, int *total, int *capacidade);
+void listarVendas(const Venda *vendas, int total);
 
 int carregarDados(
     Veiculo **veiculos, int *totalVeiculos, int *capacidadeVeiculos,

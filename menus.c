@@ -218,10 +218,19 @@ static void menuVendas(
                 clientes, totalClientes);
             break;
         case 2:
+            consultarVenda(*vendas, *totalVendas);
+            break;
         case 3:
+            alterarVenda(
+                *vendas, *totalVendas,
+                veiculos, totalVeiculos,
+                clientes, totalClientes);
+            break;
         case 4:
+            removerVenda(vendas, totalVendas, capacidadeVendas);
+            break;
         case 5:
-            printf("Funcionalidade ainda nao integrada.\n");
+            listarVendas(*vendas, *totalVendas);
             break;
         case 0:
             break;
